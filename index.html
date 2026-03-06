@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Blogs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Community Blogs</h1>
+        <p>Sign in, share your thoughts, and discover what others are writing.</p>
+      </header>
+
+      <section id="auth-section" class="card">
+        <h2>Sign In</h2>
+        <form id="signin-form" class="form-grid">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="e.g. alex" required minlength="3" maxlength="20" />
+          <button type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <section id="writer-section" class="card hidden">
+        <div class="writer-header">
+          <h2>Write a Blog</h2>
+          <div class="session-controls">
+            <span id="current-user" aria-live="polite"></span>
+            <button id="signout-btn" type="button" class="secondary">Sign Out</button>
+          </div>
+        </div>
+
+        <form id="blog-form" class="form-grid">
+          <label for="blog-title">Title</label>
+          <input id="blog-title" name="title" type="text" required maxlength="80" placeholder="Your blog title" />
+
+          <label for="blog-content">Content</label>
+          <textarea id="blog-content" name="content" rows="6" required maxlength="2000" placeholder="Write your blog here..."></textarea>
+
+          <button type="submit">Publish Blog</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Published Blogs</h2>
+        <div id="blogs-list" class="blog-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="blog-template">
+      <article class="blog-item">
+        <h3 class="blog-title"></h3>
+        <p class="blog-meta"></p>
+        <p class="blog-content"></p>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
